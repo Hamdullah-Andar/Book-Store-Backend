@@ -28,18 +28,23 @@ app.use("/api/auth", userRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/subscriber", subscriberRoutes);
 
+app.get("/", (req, res) => {
+  res.send("Book Store server is Running!");
+});
+
 async function main() {
   await mongoose.connect(process.env.DB_URL);
-  // routes
-  app.use("/", (req, res) => {
-    res.send("Book Store server is Running!");
-  });
 }
 
 main()
   .then(() => console.log("Mongodb connected Successfully!"))
-  .catch((err) => console.log(err));
+  .catch((err) => {
+    console.error("MongoDB Connection Error: ", err.message);
+    console.log("Check if your IP address is whitelisted in MongoDB Atlas Network Access.");
+  });
 
 app.listen(port, () => {
   console.log(`Server is listening on port ${port}`);
 });
+
+module.exports = app;
